@@ -14,3 +14,4 @@ I solved the puzzles in the following languages:
 | 2022 | Rust       |
 | 2023 | Python     |
 | 2024 | Java       |
+| 2026 | Java       |

@@ -1,7 +1,7 @@
-.vscode/
 *.out
 *.exe
 *.swp
 *~
 Debug/
 obj/
+.DS_Store
