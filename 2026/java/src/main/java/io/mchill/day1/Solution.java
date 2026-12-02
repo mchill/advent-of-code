@@ -11,7 +11,7 @@ import io.mchill.utils.Input;
 
 public class Solution {
     public static void main(String[] args) throws IOException {
-        List<Integer> input = Input.readIntegerList(args[0]);
+        List<Integer> input = Input.readIntegerList(Solution.class, args[0]);
         System.out.println("Part 1: " + part1(input));
         System.out.println("Part 2: " + part2(input));
     }

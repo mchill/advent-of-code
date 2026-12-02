@@ -6,25 +6,27 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import io.mchill.day1.Solution;
-
 public class Input {
-    public static String readString(String path) throws IOException {
-        String fullPath = getFullPath(path);
-        return Files.readString(Paths.get(fullPath));
+    public static String readString(Class<?> day, String file) throws IOException {
+        String fullPath = getFullPath(day, file);
+        return Files.readString(Paths.get(fullPath)).strip();
     }
 
-    public static List<String> readStringList(String path) throws IOException {
-        String fullPath = getFullPath(path);
+    public static List<Character> readCharList(Class<?> day, String file) throws IOException {
+        return readString(day, file).chars().mapToObj(c -> (char) c).collect(Collectors.toList());
+    }
+
+    public static List<String> readStringList(Class<?> day, String file) throws IOException {
+        String fullPath = getFullPath(day, file);
         return Files.readAllLines(Paths.get(fullPath));
     }
 
-    public static List<Integer> readIntegerList(String path) throws IOException {
-        return readStringList(path).stream().map(Integer::parseInt).collect(Collectors.toList());
+    public static List<Integer> readIntegerList(Class<?> day, String file) throws IOException {
+        return readStringList(day, file).stream().map(Integer::parseInt).collect(Collectors.toList());
     }
 
-    private static String getFullPath(String path) {
-        String packagePath = Solution.class.getPackageName().replace('.', '/');
-        return Paths.get("src/main/java", packagePath, path).toString();
+    private static String getFullPath(Class<?> day, String file) {
+        String packagePath = day.getPackageName().replace('.', '/');
+        return Paths.get("src/main/java", packagePath, file).toString();
     }
 }
