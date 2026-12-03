@@ -13,7 +13,7 @@ public class Input {
     }
 
     public static List<Character> readCharList(Class<?> day, String file) throws IOException {
-        return readString(day, file).chars().mapToObj(c -> (char) c).collect(Collectors.toList());
+        return stringToCharList(readString(day, file));
     }
 
     public static List<String> readStringList(Class<?> day, String file) throws IOException {
@@ -25,8 +25,18 @@ public class Input {
         return readStringList(day, file).stream().map(Integer::parseInt).collect(Collectors.toList());
     }
 
+    public static List<List<Character>> read2DCharList(Class<?> day, String file) throws IOException {
+        return readStringList(day, file).stream()
+                .map(Input::stringToCharList)
+                .collect(Collectors.toList());
+    }
+
     private static String getFullPath(Class<?> day, String file) {
         String packagePath = day.getPackageName().replace('.', '/');
         return Paths.get("src/main/java", packagePath, file).toString();
+    }
+
+    private static List<Character> stringToCharList(String input) {
+        return input.chars().mapToObj(c -> (char) c).collect(Collectors.toList());
     }
 }
