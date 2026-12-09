@@ -33,7 +33,13 @@ public class Input {
 
     private static String getFullPath(Class<?> day, String file) {
         String packagePath = day.getPackageName().replace('.', '/');
-        return Paths.get("src/main/java", packagePath, file).toString();
+        String sourceRoot = isTestRun() ? "src/test/java" : "src/main/java";
+        return Paths.get(sourceRoot, packagePath, file).toString();
+    }
+
+    private static boolean isTestRun() {
+        return StackWalker.getInstance()
+                .walk(frames -> frames.anyMatch(frame -> frame.getClassName().startsWith("org.junit.")));
     }
 
     private static List<Character> stringToCharList(String input) {
